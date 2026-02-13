@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ffe6eb,#fff5f7);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  color:#ff8fab;
+  animation:float 6s linear infinite;
+  font-size:20px;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.1);
+  text-align:center;
+  width:90%;
+  max-width:360px;
+  z-index:2;
+}
+
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff8fab;
+  color:white;
+  cursor:pointer;
+  margin:5px;
+  transition:0.3s;
+}
+button:hover{background:#ff5d8f;}
+
+input{
+  padding:10px;
+  width:80%;
+  border-radius:20px;
+  border:1px solid #ffd6de;
+}
+
+.hidden{display:none;}
+
+.gift{
+  font-size:45px;
+  margin:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.gift:hover{transform:scale(1.2);}
+
+#popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  width:85%;
+  max-width:340px;
+  display:none;
+  z-index:3;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts Script Generated -->
+<script>
+for(let i=0;i<15;i++){
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<div class="card" id="page1">
+<h3>Enter your name for verification 💌</h3>
+<input type="text">
+<br><br>
+<button onclick="verify()">Verify</button>
+</div>
+
+<div class="card hidden" id="page2">
+<h3>Ahh… can't find your account 🥺</h3>
+<p>Are you Neeraja's choppu? 😌</p>
+<button onclick="showGifts()">Yes</button>
+<button id="noBtn" onmouseover="moveNo()">No</button>
+</div>
+
+<div class="card hidden" id="gifts">
+<h3>Choose your surprise 💝</h3>
+<span class="gift" onclick="openGift(1)">🎁</span>
+<span class="gift" onclick="openGift(2)">🎁</span>
+<span class="gift" onclick="openGift(3)">🎁</span>
+</div>
+
+<div class="card hidden" id="content"></div>
+
+<div id="popup">
+<p>
+Hey you 🥺<br><br>
+I didn’t plan this.<br>
+But somewhere between our random talks and quiet moments,<br>
+you became important to me.<br><br>
+I don’t need promises.<br>
+I just need you the way you are.<br><br>
+You light up my darkness.<br>
+I love you — today, tomorrow, and always.<br>
+I’ll love you forever. 💖<br><br>
+✨ With love,<br>
+<b>Neeru ❤️</b>
+</p>
+<button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+let opened=0;
+
+function verify(){
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+function moveNo(){
+  let btn=document.getElementById("noBtn");
+  btn.style.position="absolute";
+  btn.style.top=Math.random()*80+"%";
+  btn.style.left=Math.random()*80+"%";
+}
+
+function showGifts(){
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("gifts").classList.remove("hidden");
+}
+
+function openGift(num){
+  let c=document.getElementById("content");
+  document.getElementById("gifts").classList.add("hidden");
+  c.classList.remove("hidden");
+
+  if(num==1){
+    c.innerHTML="<h2>🌹</h2><p>This rose is for you…<br>Simple. Soft. Real. 🌹✨</p><button onclick='back()'>Back</button>";
+  }
+  if(num==2){
+    c.innerHTML="<p>I chose you… not because you are perfect, but because you are perfectly you.<br><br>Because you make me smile.<br>Because even when I irritate you, you still choose me.<br>Because you understand my silence and chaos.<br><br>You’re my home. 💖</p><button onclick='back()'>Back</button>";
+  }
+  if(num==3){
+    c.innerHTML="<p>Some people become important without warning.<br><br>The memories we create will always stay special.<br><br>I promise I’ll always care.<br>I’ll hold your hand with lots of love. 💫</p><button onclick='back()'>Back</button>";
+  }
+  opened++;
+}
+
+function back(){
+  document.getElementById("content").classList.add("hidden");
+  document.getElementById("gifts").classList.remove("hidden");
+
+  if(opened>=3){
+    setTimeout(function(){
+      document.getElementById("popup").style.display="block";
+    },500);
+  }
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display="none";
+}
+</script>
+
+</body>
+</html>
